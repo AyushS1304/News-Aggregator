@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <h2>{{ article.title }}</h2>
+  <p><b>Source:</b> {{ article.source }} | <b>Category:</b> {{ article.category }}</p>
+  <p>{{ article.content or article.summary }}</p>
+  <a href="{{ article.url }}" target="_blank">Read Original</a>
+</article>
+{% endblock %}

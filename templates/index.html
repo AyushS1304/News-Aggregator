@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Latest Articles</h2>
+{% if articles %}
+  <div class="articles">
+    {% for a in articles %}
+      <div class="card">
+        <h3><a href="{{ url_for('article_detail', id=a.id) }}">{{ a.title }}</a></h3>
+        <p>{{ a.summary }}</p>
+        <small>Source: {{ a.source }} | {{ a.category }}</small>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="pagination">
+    {% for p in range(1, pages + 1) %}
+      <a href="/?page={{ p }}{% if q %}&q={{ q }}{% endif %}" class="{% if p == page %}active{% endif %}">{{ p }}</a>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No articles found.</p>
+{% endif %}
+{% endblock %}
